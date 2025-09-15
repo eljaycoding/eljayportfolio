@@ -1,0 +1,409 @@
+html, body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+[data-theme="light"]{
+    --bg-color: #ffffff;
+    --card-bg-color: #e7e7e767;
+    --fg-color: #000000;
+    --sec-fg-color: rgb(51, 51, 51);
+    --boxshadow: 0 3px 3px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+    --shine:inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+            inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+    --tint: rgba(255, 255, 255, 0.50);
+}
+
+[data-theme="dark"]{
+    --bg-color: #000000;
+    --card-bg-color: #1a1a1a67;
+    --fg-color: #ffffff;
+    --sec-fg-color: rgba(204, 204, 204, 0.815);
+    --boxshadow: 0 3px 3px rgba(255, 255, 255, 0.03), 0 0 20px rgba(255, 255, 255, 0.1);
+    --shine:inset 2px 2px 1px 0 rgba(0, 0, 0, 0.5),
+            inset -1px -1px 1px 1px rgba(0, 0, 0, 0.5);
+    --tint: rgba(0, 0, 0, 0.50);
+}
+
+.Home{
+    height: 100vh;
+    width: 100%;
+    background-color: var(--bg-color);
+    align-content: center;
+}
+
+.topnav{
+    display: flex;
+    justify-items: center;
+    left: 0;
+    right: 0;
+    margin: auto;
+    align-items: center;
+    padding: 10px 20px;
+    height: 30px;
+    background-color: var(--card-bg-color);
+    justify-content: center;
+    position: fixed;
+    width: 25%;
+    top:10px ;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+    z-index: 3;
+    overflow: hidden;
+    box-shadow: var(--boxshadow);
+}
+.topnav .text{
+    position: relative;
+    z-index: 5;
+    display: flex;    
+    align-items: center;
+}
+
+
+
+.topnav .text .nav i{
+    position: relative;
+    z-index: 6;
+    color: var(--fg-color);
+}
+
+.topnav .text button{
+    position: relative;
+    background: transparent;
+    border: none;
+    z-index: 7;
+    cursor: pointer;
+}
+
+.topnav .effect,
+.topnav .tint,
+.topnav .shine {
+  pointer-events: none;
+}
+
+.topnav .effect{
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(3px);
+    filter: url(#glass-distortion);
+    overflow: hidden;
+}
+
+.topnav .tint {
+  z-index: 1;
+  position: absolute;
+  background: var(--tint);
+}
+
+.topnav .shine{
+    position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+
+  box-shadow: var(--shine);
+}
+
+.topnav .text .nav a{
+    position: relative;
+    text-decoration: none;
+    color: var(--sec-fg-color);
+    font-size: 18px;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 4;
+}
+
+.topnav,
+.topnav > div {
+  border-radius: 2rem;
+  transition: all 0.3s ease; 
+}
+
+.topnav:hover {
+  padding: 15px 30px; 
+  border-radius: 2.5rem; 
+  width: 26%; 
+}
+
+.topnav:hover > div {
+  border-radius: 2.5rem; 
+}
+
+.topnav .text .nav a:hover{
+    color: var(--fg-color);
+}
+
+
+.Home h1{
+    display: flex;
+    color: var(--fg-color);
+    font-size: 130px;
+    margin-bottom: 0;
+    padding-left: 425px;
+    text-align: left;
+}
+
+.Home h2{
+    margin-top: 0;
+    color: var(--fg-color);
+    display: flex;
+    justify-content: center;
+    font-size: 130px;
+    padding-left: 80px;
+}
+
+.About{
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    background-color: var(--bg-color); 
+
+}
+
+.About h1{
+    color: var(--fg-color);
+    display: flex;
+    justify-content: center;
+    font-size: 150px;
+    color: var(--fg-color);
+    margin-bottom: 40px;
+    top: 60px;
+    position: absolute;
+}
+
+.About .card{
+    background-color: var(--card-bg-color);
+    top: 90px;
+    backdrop-filter: blur(2px);
+    border-radius: 20px;
+    padding: 0px 20px;
+    width: 32%;
+    z-index: 2;
+    position: relative;
+    overflow: hidden;
+    overflow: hidden;
+    box-shadow: var(--boxshadow);
+}
+
+.About .card blockquote{
+    position: relative;
+    z-index: 6;
+    margin: auto;
+    padding: auto;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    color: var(--sec-fg-color);
+    text-align: left;
+    line-height: 1.6;
+}
+
+.About .savebtn{
+    position: relative;
+    right: -10%;
+}
+
+.About .savebtn button{
+    z-index: 6;
+    background: transparent;
+    border: none;
+}
+
+.About .savebtn button p{
+    color: var(--fg-color);
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+.Skills {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    background-color: var(--bg-color);
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.Skills h1{
+    position: absolute;
+    top: 50px;
+    font-size: 150px;
+    color: var(--fg-color);
+    z-index: 1;
+}
+
+.Skills .content{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    gap: 40px; 
+}
+
+.Skills .card{
+    position: relative;
+    background-color: var(--card-bg-color);
+    backdrop-filter: blur(2px);
+    top: 50px;
+    border-radius: 20px;
+    padding: 10px;
+    height: 40vh;
+    width: 20%;
+    margin: 0 20px;
+    text-align: center;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: var(--boxshadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.Skills .card .inner{
+    margin-top: 0;
+    margin-top: auto;
+}
+
+.Skills .card i{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    margin-top: 30px;
+    margin-left: 30px;
+    font-size: 30px;
+    color: var(--sec-fg-color);
+}
+
+.Skills .card .effect{
+    position: absolute;
+    z-index: 0;
+    backdrop-filter: blur(3px);
+    filter: url(#glass-distortion);
+    overflow: hidden;
+}
+
+.Skills .card .tint {
+  z-index: 1;
+  position: absolute;
+  background: var(--tint);
+}
+
+.Skills .card .shine{
+    position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+
+  box-shadow: var(--shine);
+}
+
+.Skills .card .inner h2, 
+.Skills .card .inner h3,
+.Skills .card .inner p{
+    display: flex;
+    justify-content: left;
+    text-align: left;
+    margin-left: 30px;
+    color: var(--sec-fg-color);
+}
+
+.Contact{
+    position: relative;
+    background-color: var(--bg-color);
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Contact h1{
+    color: var(--fg-color);
+    position: absolute;
+    z-index: 1;
+    font-size: 130px;
+    top: 120px;
+}
+
+.Contact .card{
+    position: relative;
+    top: 20px;
+    background-color: var(--card-bg-color);
+    backdrop-filter: blur(2px);
+    border-radius: 20px;
+    height: 21vh;
+    width: 22%;
+    text-align: center;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: var(--boxshadow);
+}
+
+.Contact .card .inner{
+    font-size: 19px;
+    display: flex;
+    white-space: none;
+    margin: 10px;
+    padding: 10px;
+    gap: 5px;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+.Contact .card .inner p{
+    color: var(--sec-fg-color);
+    margin: 0;
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
+
+.Contact .card .inner .socials{
+    margin-top: 3px;
+    z-index: 5;
+}
+
+.Contact .card .effect{
+    position: absolute;
+    z-index: 0;
+    backdrop-filter: blur(3px);
+    filter: url(#glass-distortion);
+    overflow: hidden;
+}
+
+.Contact .card .tint {
+    z-index: 1;
+    position: absolute;
+    background: var(--tint);
+}
+
+.Contact .card .shine{
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    overflow: hidden;
+
+    box-shadow: var(--shine);   
+}
+
+.Contact .card i{
+    color:var(--sec-fg-color);
+}
+
+
+    

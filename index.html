@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/8586ee0366.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css"> 
+    <!--body font-->
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200..800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <title>Portfolio</title>
+</head>
+<body>
+   <style>
+    body {
+        font-family: 'Assistant', sans-serif;
+    }
+   </style>
+    <div class="topnav">
+        <div class="effect"></div>
+        <div class="shine"></div>
+        <div class="tint"></div>
+        <div class="text">
+             <div class="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <button
+                  type="button"
+                  data-theme-toggle
+                  aria-label="Change to light theme"
+                ><i class="fa-solid fa-moon"></i> </button>
+            </div>
+        </div>
+           
+    </div>
+
+    <section class="Home" id="home">
+        <h1 style="font-family: 'Rubik', sans-serif; font-weight: 500;">Eljay </h1>
+        <h2 style="font-family: 'Rubik', sans-serif; font-weight: 500;">Cabactulan</h2>
+    </section>
+
+    <section class="About" id="about">
+        <h1 style="font-family: 'Rubik', sans-serif; font-weight: 500;">About Me</h1>
+        
+        <div class="card">
+          <div class="effect"></div>
+          <div class="shine"></div>
+          <div class="tint"></div>  
+          <blockquote contenteditable="true">
+            <p>Hello! I'm Eljay Cabactulan, a passionate web and android developer with a knack for creating efficient and user-friendly websites and applications.
+            With a background in computer science, I specialize in back-end development and have experience working with various web technologies. /try to edit me/</p>
+          </blockquote>
+        </div> 
+        <div class="savebtn">
+            <button id="edit_blockquote"><p>Save</p></button>
+          </div>
+        </div>
+    </section>
+
+    <section class="Skills" id="skills">
+        <h1 style="font-family: 'Rubik', sans-serif; font-weight: 500;">Skills</h1>
+        
+        <div class="content">
+            <div class="card">
+              <div class="effect"></div>
+              <div class="shine"></div>
+              <div class="tint"></div>
+              <i class="fa-brands fa-android"></i>
+              <div class="inner">
+                <h2>Android Development</h2> 
+                 <h3>Design and Function</h3> 
+                 <p>Building android applications using Kotlin for UI and logic </p> 
+              </div>
+                 
+            </div>
+            <div class="card">
+              <div class="effect"></div>
+              <div class="shine"></div>
+              <div class="tint"></div>
+              <i class="fa-brands fa-python"></i>
+              <div class="inner">
+                <h2>Web Development</h2>
+               <h3>Back-end</h3>
+               <p>Creating business logic and handling database interactions using Django</p>
+              </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <section class="Contact" id="contact">
+        <h1 style="font-family: 'Rubik', sans-serif; font-weight: 500;">Contact Me</h1>
+        <div class="card">
+          <div class="effect"></div>
+          <div class="shine"></div>
+          <div class="tint"></div>
+            <div class="inner">
+                <p><i class="fa-solid fa-envelope"></i>eljaymcabactulan@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i>+63 9777895619</p>
+                <div class="socials">
+                    <a href="https://www.facebook.com/eljay1030/"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/ari_ughna/"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <svg style="display: none">
+      <filter
+        id="glass-distortion"
+        x="0%"
+        y="0%"
+        width="100%"
+        height="100%"
+        filterUnits="objectBoundingBox"
+      >
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.01 0.01"
+          numOctaves="1"
+          seed="5"
+          result="turbulence"
+        />
+        <!-- Seeds: 14, 17,  -->
+
+        <feComponentTransfer in="turbulence" result="mapped">
+          <feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5" />
+          <feFuncG type="gamma" amplitude="0" exponent="1" offset="0" />
+          <feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5" />
+        </feComponentTransfer>
+
+        <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap" />
+
+        <feSpecularLighting
+          in="softMap"
+          surfaceScale="5"
+          specularConstant="1"
+          specularExponent="100"
+          lighting-color="white"
+          result="specLight"
+        >
+          <fePointLight x="-200" y="-200" z="300" />
+        </feSpecularLighting>
+
+        <feComposite
+          in="specLight"
+          operator="arithmetic"
+          k1="0"
+          k2="1"
+          k3="1"
+          k4="0"
+          result="litImage"
+        />
+
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="softMap"
+          scale="150"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
+    <script src="script.js"></script>
+    
+</body>
+</html>
